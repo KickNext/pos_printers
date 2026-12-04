@@ -1,0 +1,3 @@
+# POS Printers
+
+@AGENTS.md
