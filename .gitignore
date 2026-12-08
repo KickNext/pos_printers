@@ -31,3 +31,10 @@ migrate_working_dir/
 .flutter-plugins
 .flutter-plugins-dependencies
 build/
+
+# FVM
+.fvm/
+
+# Local worktrees
+worktrees/
+.worktrees/
