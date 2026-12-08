@@ -269,7 +269,7 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "0.8.1+2026111201"
+    version: "0.8.2+2026111701"
   posix:
     dependency: transitive
     description:
@@ -389,4 +389,4 @@ packages:
     version: "6.5.0"
 sdks:
   dart: ">=3.13.0-0 <4.0.0"
-  flutter: ">=3.44.0"
+  flutter: ">=3.50.0"
