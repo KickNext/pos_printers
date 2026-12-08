@@ -104,17 +104,17 @@ class PosPrintersManager implements PrinterDiscoveryEventsApi {
   }
 
   @override
-  void onPrinterFound(PrinterConnectionParamsDTO printer) {
+  Future<void> onPrinterFound(PrinterConnectionParamsDTO printer) async {
     _printerDiscoveryController?.add(printer);
   }
 
   @override
-  void onDiscoveryComplete(bool success) {
+  Future<void> onDiscoveryComplete(bool success) async {
     _finishDiscovery();
   }
 
   @override
-  void onPrinterAttached(PrinterConnectionParamsDTO printer) {
+  Future<void> onPrinterAttached(PrinterConnectionParamsDTO printer) async {
     developer.log('USB printer attached: ${printer.id}', name: _logTag);
     _connectionEventsController.add(PrinterConnectionEvent(
       type: PrinterConnectionEventType.attached,
@@ -125,7 +125,7 @@ class PosPrintersManager implements PrinterDiscoveryEventsApi {
   }
 
   @override
-  void onPrinterDetached(PrinterConnectionParamsDTO printer) {
+  Future<void> onPrinterDetached(PrinterConnectionParamsDTO printer) async {
     _connectionEventsController.add(PrinterConnectionEvent(
       type: PrinterConnectionEventType.detached,
       printer: printer,
@@ -501,7 +501,7 @@ class PosPrintersManager implements PrinterDiscoveryEventsApi {
   }
 
   @override
-  void onDiscoveryError(String errorMessage) {
+  Future<void> onDiscoveryError(String errorMessage) async {
     _finishDiscovery(error: errorMessage);
   }
 

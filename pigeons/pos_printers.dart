@@ -259,43 +259,43 @@ abstract class POSPrintersApi {
   /// Запрашивает разрешение на использование USB устройства у пользователя.
   /// Это необходимо вызывать перед любыми операциями с USB принтером в Android.
   /// Возвращает [UsbPermissionResult] с информацией о результате запроса.
-  @async
+  @asyncCallback
   UsbPermissionResult requestUsbPermission(UsbParams usbDevice);
 
   /// Проверяет, есть ли уже разрешение на использование USB устройства.
   /// Не показывает диалог пользователю, только проверяет текущее состояние.
-  @async
+  @asyncCallback
   UsbPermissionResult hasUsbPermission(UsbParams usbDevice);
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   void startDiscoverAllUsbPrinters();
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   void startDiscoveryXprinterSDKNetworkPrinters();
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   void startDiscoveryTCPNetworkPrinters(int port);
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   StatusResult getPrinterStatus(PrinterConnectionParamsDTO printer);
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   StringResult getPrinterSN(PrinterConnectionParamsDTO printer);
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   void openCashBox(PrinterConnectionParamsDTO printer);
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   Uint8List renderHtmlBitmap(String html, int width, bool upsideDown);
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   void printHTML(
     PrinterConnectionParamsDTO printer,
@@ -304,7 +304,7 @@ abstract class POSPrintersApi {
     bool upsideDown,
   );
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   void printData(
     PrinterConnectionParamsDTO printer,
@@ -313,22 +313,22 @@ abstract class POSPrintersApi {
     bool upsideDown,
   );
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   void setNetSettingsToPrinter(
       PrinterConnectionParamsDTO printer, NetworkParams netSettings);
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   void configureNetViaUDP(NetworkParams netSettings);
 
   /// UDP-поиск по SDK: возвращает сетевые параметры принтера с IPv4
   /// [ipAddress] или null, если за [timeoutMs] никто не ответил.
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   NetworkParams? findNetworkPrinterByIp(String ipAddress, int timeoutMs);
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread) // Reverted
   void printZplRawData(
     PrinterConnectionParamsDTO printer,
@@ -336,7 +336,7 @@ abstract class POSPrintersApi {
     int width,
   );
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread) // Reverted
   void printZplHtml(
     PrinterConnectionParamsDTO printer,
@@ -344,11 +344,11 @@ abstract class POSPrintersApi {
     int width,
   );
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   ZPLStatusResult getZPLPrinterStatus(PrinterConnectionParamsDTO printer);
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   void printTsplRawData(
     PrinterConnectionParamsDTO printer,
@@ -356,7 +356,7 @@ abstract class POSPrintersApi {
     int width,
   );
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   void printTsplHtml(
     PrinterConnectionParamsDTO printer,
@@ -364,7 +364,7 @@ abstract class POSPrintersApi {
     int width,
   );
 
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   TSPLStatusResult getTSPLPrinterStatus(PrinterConnectionParamsDTO printer);
 
@@ -373,7 +373,7 @@ abstract class POSPrintersApi {
   // the same printer are serialised and the whole job is time-boxed.
 
   /// ESC/POS status with the real SDK code and a mapped outcome.
-  @async
+  @asyncCallback
   PrinterStatusDTO getPrinterStatusStrict(
     PrinterConnectionParamsDTO printer,
     StrictPrintOptionsDTO options,
@@ -381,7 +381,7 @@ abstract class POSPrintersApi {
 
   /// Strict raw ESC/POS print: status check, bounded connect retries, no retry
   /// after the first written byte, status read after sending.
-  @async
+  @asyncCallback
   PrintJobResultDTO printDataStrict(
     PrinterConnectionParamsDTO printer,
     Uint8List data,
@@ -391,7 +391,7 @@ abstract class POSPrintersApi {
   );
 
   /// Strict HTML receipt print (same guarantees as [printDataStrict]).
-  @async
+  @asyncCallback
   PrintJobResultDTO printHTMLStrict(
     PrinterConnectionParamsDTO printer,
     String html,
@@ -401,14 +401,14 @@ abstract class POSPrintersApi {
   );
 
   /// Strict cash drawer pulse: reports connection and write errors.
-  @async
+  @asyncCallback
   PrintJobResultDTO openCashBoxStrict(
     PrinterConnectionParamsDTO printer,
     StrictPrintOptionsDTO options,
   );
 
   /// TCP scan limited to at most a /24 around each local address.
-  @async
+  @asyncCallback
   @TaskQueue(type: TaskQueueType.serialBackgroundThread)
   void startDiscoveryTCPNetworkPrintersStrict(int port);
 }
@@ -416,9 +416,14 @@ abstract class POSPrintersApi {
 /// API для получения событий обнаружения принтеров из нативного кода во Flutter.
 @FlutterApi()
 abstract class PrinterDiscoveryEventsApi {
+  @asyncCallback
   void onPrinterFound(PrinterConnectionParamsDTO printer);
+  @asyncCallback
   void onDiscoveryComplete(bool success);
+  @asyncCallback
   void onDiscoveryError(String errorMessage);
+  @asyncCallback
   void onPrinterAttached(PrinterConnectionParamsDTO printer);
+  @asyncCallback
   void onPrinterDetached(PrinterConnectionParamsDTO printer);
 }
